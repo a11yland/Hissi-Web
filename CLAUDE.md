@@ -27,7 +27,7 @@ npm run deploy     # scripts/deploy-bunny.mjs, needs BUNNY_* env vars (normally 
 - `src/pages/` - one file per page and locale (`index`, `news`, `support`, `datenschutz`, `impressum` and `en/index`, `en/news`, `en/support`, `en/privacy`, `en/legal-notice`), plus `404.astro` (bilingual, because the CDN serves a single 404) and `robots.txt.ts`.
 - `src/i18n/` - `routes.ts` is the route table (`PageKey` to translated slug per locale); it feeds links, the language switch, hreflang, canonical URLs and the sitemap (`astro.config.ts`). `de.ts` holds all German strings and is the source; `en.ts` is typed as `typeof de`, so a missing key fails `astro check`. `index.ts` exports `t(locale)` and `href(path)`.
 - `src/layouts/` - `Base.astro` (html `lang`, skip link, header, `main#inhalt`, footer "Roof"), `Legal.astro` (renders a Markdown entry).
-- `src/content/legal/{de,en}/` - privacy policy and legal notice as Markdown (schema in `src/content.config.ts`). The privacy policy here is canonical for the apps too.
+- `src/content/legal/{de,en}/` - privacy policy and legal notice as Markdown (schema in `src/content.config.ts`). The privacy policy here is the only one: `PRIVACY.md` in the app repos just points here, and the store listings are meant to link to the published page.
 - `src/content/news/{de,en}/` - changelog of both apps: one Markdown file per release and language, same file name in both (`releases` lists platform and version). `src/news.ts` sorts them newest first; `News.astro` renders the page, `NewsTeaser.astro` the latest entry in the hero. A release is one new file per language.
 - `src/components/` - `floors/` holds one component per landing-page section (`HeroEG`, `Forms`, `Everywhere`, `Privacy`, `Finnish`), wrapped by `Floor.astro`. `Lift.astro` is the hero elevator with its inline script (ride, Web Audio chime, live-region announcement). `FloorDisplay` (decorative header indicator), `LangSwitch`, `StoreButtons`, `Screens` (app screenshots via `astro:assets`), `Shape` + `StatusSprite` (status symbols), `brand/Lockup` (inline SVG logo).
 - `src/styles/` - `tokens.css` (colour tokens, light and dark palettes, type scale), `base.css`, `site.css` (component styles, global on purpose because selectors cross components, includes reduced-motion and forced-colors blocks), `prose.css` (legal pages). Imported once in `Base.astro`.
@@ -51,7 +51,7 @@ npm run deploy     # scripts/deploy-bunny.mjs, needs BUNNY_* env vars (normally 
 
 ## Accessibility
 
-- Target: WCAG 2.2 AA is required for every change; AAA is a bonus goal where feasible. Accessibility issues must carry the `a11y` label.
+- Target: WCAG 2.2 AA is required for every change; AAA is a bonus goal where feasible. Accessibility issues must carry the `a11y` label. The target, the shared rules and the reporting route for all Hissi products are in the central [Hissi](https://github.com/a11yland/Hissi) repo (`policies/accessibility.md`, locally `../Hissi/`).
 - Read `ACCESSIBILITY.md` before any UI change and keep it updated (especially Known barriers).
 - AAA judgment calls and verification notes are recorded in `docs/accessibility.md`.
 - Status is never colour alone: `Shape` is always decorative (`aria-hidden`) and a status word stands next to it.
