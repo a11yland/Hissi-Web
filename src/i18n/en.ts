@@ -156,9 +156,8 @@ const en: Strings = {
     h1: 'Support',
     issues: {
       h2: 'Questions and bugs',
-      text: 'Best as an issue on GitHub, one tracker per app. App version, operating-system version and device help.',
-      ios: 'Hissi for iOS on GitHub',
-      android: 'Hissi for Android on GitHub',
+      text: 'Best as an issue on GitHub. There is one tracker for both apps. The app (iOS or Android), app version, operating-system version and device help.',
+      link: 'Issues for Hissi on GitHub',
     },
     mail: {
       h2: 'E-mail',
