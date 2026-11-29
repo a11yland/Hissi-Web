@@ -51,11 +51,11 @@ npm run deploy     # scripts/deploy-bunny.mjs, needs BUNNY_* env vars (normally 
 
 ## Accessibility
 
-- Target: WCAG 2.2 AA is required for every change; AAA is a bonus goal where feasible. Accessibility issues must carry the `a11y` label. The target, the shared rules and the reporting route for all Hissi products are in the central [Hissi](https://github.com/a11yland/Hissi) repo (`policies/accessibility.md`, locally `../Hissi/`).
+- Target: WCAG 2.2 AA is required for every change; AAA is a bonus goal where feasible. Accessibility issues must carry the `a11y` label; website issues are tracked in this repo, app issues in a11yland/Hissi. The target, the shared rules and the reporting route for all Hissi products are in the central [Hissi](https://github.com/a11yland/Hissi) repo (`policies/accessibility.md`, locally `../Hissi/`).
 - Read `ACCESSIBILITY.md` before any UI change and keep it updated (especially Known barriers).
 - AAA judgment calls and verification notes are recorded in `docs/accessibility.md`.
 - Status is never colour alone: `Shape` is always decorative (`aria-hidden`) and a status word stands next to it.
-- Interactive targets outside running text: `min-height: 2.75rem` (44 CSS pixels). Keep the `:focus-visible` outline.
+- Interactive targets: 24 CSS pixels is the AA floor, 44 the goal; outside running text use `min-height: 2.75rem` (44 CSS pixels). Keep the `:focus-visible` outline.
 - Anything animated needs a `prefers-reduced-motion: reduce` fallback; anything relying on colour needs a `forced-colors: active` rule in `src/styles/site.css`.
 - Mark foreign-language text with `lang`; decorative SVGs get `aria-hidden="true" focusable="false"`.
 - After copy changes, run `npm run build && node scripts/readability.mjs`. There are no automated accessibility tests in the repo or CI; check changed pages with keyboard, 320 CSS pixels, 200 % zoom and an axe scan by hand.
