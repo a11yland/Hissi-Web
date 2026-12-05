@@ -201,9 +201,8 @@ const de = {
     h1: 'Support',
     issues: {
       h2: 'Fragen und Fehler',
-      text: 'Am besten als Issue auf GitHub, getrennt nach App. Hilfreich sind App-Version, Version des Betriebssystems und Gerät.',
-      ios: 'Hissi für iOS auf GitHub',
-      android: 'Hissi für Android auf GitHub',
+      text: 'Am besten als Issue auf GitHub. Es gibt eine Stelle für beide Apps. Hilfreich sind die App (iOS oder Android), App-Version, Version des Betriebssystems und Gerät.',
+      link: 'Issues für Hissi auf GitHub',
     },
     mail: {
       h2: 'E-Mail',

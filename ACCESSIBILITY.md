@@ -1,6 +1,6 @@
 # Accessibility
 
-Hissi shows whether the elevators at stations in Berlin and Brandenburg are working. It is built for people who cannot take the stairs: wheelchair users, parents with strollers, people with luggage. This repository is the website [hissi.app](https://hissi.app) (German and English). Accessibility is the core of the product, not an add-on.
+Hissi shows whether the elevators at stations in Berlin and Brandenburg (VBB, including BVG) and at Deutsche Bahn stations across Germany are working. It is built for people who cannot take the stairs: wheelchair users, parents with strollers, people with luggage. This repository is the website [hissi.app](https://hissi.app) (German and English). Accessibility is the core of the product, not an add-on.
 
 Decision records for individual success criteria live in [`docs/accessibility.md`](docs/accessibility.md). This file is the overview: what we aim for, where we fall short, and how to report a problem.
 
@@ -38,7 +38,7 @@ What has actually been verified (October 2026): automated checks and a scripted 
 
 All open items are tracked as [issues with the `a11y` label](https://github.com/a11yland/Hissi-Web/issues?q=is%3Aissue+is%3Aopen+label%3Aa11y).
 
-Open items left over from the first audit (closed issue [#1](https://github.com/a11yland/Hissi-Web/issues/1)):
+Open items left over from the first audit (closed issue [#1](https://github.com/a11yland/Hissi-Web/issues/1), continued in [#6](https://github.com/a11yland/Hissi-Web/issues/6)):
 
 - **No screen-reader pass yet.** VoiceOver with Safari and NVDA with Firefox have not been run over the site. Most important is the hero lift: the "doors open" announcement must fire once per ride, the sound toggle must read as a toggle with its state, and nothing from the lift must leak while the doors are closed (4.1.2, 4.1.3).
 - **Forced colours not checked on real hardware.** Only Chrome's emulation was used; Windows High Contrast with real light and dark themes is unchecked (1.4.11, 1.4.1).
@@ -47,10 +47,10 @@ Open items left over from the first audit (closed issue [#1](https://github.com/
 Other known gaps:
 
 - **Audit predates later changes.** The header was regrouped and the store badges and support page changed on 29 October 2026, after the audit. The automated checks were re-run on 23 November 2026 over the landing and news pages only (both languages, light and dark, 1280 and 320 CSS pixels: no violations); support, legal and 404 pages have not been re-run since.
-- **No automated accessibility checks in CI.** Regressions are only caught by hand.
-- **Focus may be hidden behind the sticky header on narrow screens (unverified).** `scroll-padding-top` is a fixed 4.5 rem (`src/styles/base.css`), but the header row is allowed to wrap (`flex-wrap` in `src/styles/site.css`) and is then taller. A focused element scrolled into view could end up under it (2.4.11 AA, 2.4.12 AAA). Needs a check at 320 CSS pixels.
-- **No accessibility statement on the site.** hissi.app has no page that states the conformance target, known barriers and a feedback route for visitors.
-- **No dedicated feedback route for website barriers.** The support page links the issue trackers of the iOS and Android apps and an e-mail address, but not this repository's tracker, and does not mention website accessibility. GitHub issues require an account.
+- **No automated accessibility checks in CI** ([#7](https://github.com/a11yland/Hissi-Web/issues/7)). Regressions are only caught by hand.
+- **Focus may be hidden behind the sticky header on narrow screens (unverified)** ([#8](https://github.com/a11yland/Hissi-Web/issues/8)). `scroll-padding-top` is a fixed 4.5 rem (`src/styles/base.css`), but the header row is allowed to wrap (`flex-wrap` in `src/styles/site.css`) and is then taller. A focused element scrolled into view could end up under it (2.4.11 AA, 2.4.12 AAA). Needs a check at 320 CSS pixels.
+- **No accessibility statement on the site** ([#9](https://github.com/a11yland/Hissi-Web/issues/9)). hissi.app has no page that states the conformance target, known barriers and a feedback route for visitors.
+- **No dedicated feedback route for website barriers** ([#9](https://github.com/a11yland/Hissi-Web/issues/9)). The support page links the tracker of the apps and an e-mail address, but not this repository's tracker, and does not mention website accessibility. GitHub issues require an account.
 - **1.4.8 paragraph spacing (AAA), deliberately not applied.** The legal pages use 1 em paragraph spacing instead of 1.5 times the line spacing; users can override it with text-spacing tools. Reasoning in `docs/accessibility.md`.
 
 ## Contributor expectations
@@ -59,7 +59,7 @@ Other known gaps:
 - Keep the site usable without JavaScript. Controls that only work with JavaScript start `hidden` and are revealed by the script.
 - Never convey status by colour alone: shape plus word, as in the apps.
 - Use the colour tokens in `src/styles/tokens.css` and check contrast in both light and dark mode, including the purple and soft-purple floors. Add `forced-colors` and `prefers-reduced-motion` handling for anything new that moves or relies on colour.
-- Interactive targets outside running text are at least 2.75 rem (44 CSS pixels) high.
+- Interactive targets are at least 24 CSS pixels (AA floor); the goal is 44 (2.5.5, AAA). Every target outside running text meets the goal today (`min-height: 2.75rem`): keep it.
 - Put all text in `src/i18n/de.ts` and `src/i18n/en.ts`; mark foreign-language passages with `lang`. Keep sentences short and run `node scripts/readability.mjs` after `npm run build` when copy changes.
 - Decorative SVGs get `aria-hidden="true"` and `focusable="false"`; meaningful images get an `alt` text in the page language.
 - Before opening a pull request: run `npm run check` and `npm run build`, walk the changed pages with the keyboard, check 320 CSS pixels and 200 % zoom, and run an automated checker (for example axe) over the changed pages.
@@ -69,7 +69,7 @@ Other known gaps:
 
 **Every accessibility issue must have the `a11y` label** so it can be found and triaged.
 
-- **With a GitHub account:** open an issue at <https://github.com/a11yland/Hissi-Web/issues> and add the `a11y` label (maintainers add it if you cannot). Problems inside the apps belong in the app trackers linked on the support page.
+- **With a GitHub account:** open an issue at <https://github.com/a11yland/Hissi-Web/issues> and add the `a11y` label (maintainers add it if you cannot). Problems inside the apps belong in the central app tracker, <https://github.com/a11yland/Hissi/issues> (label `a11y`, plus `iOS` or `Android` when only one app is affected); the support page links it.
 - **Without a GitHub account:** use the e-mail address on the support page, [hissi.app/support](https://hissi.app/support/) (English: [hissi.app/en/support](https://hissi.app/en/support/)). A maintainer turns the message into an issue with the `a11y` label.
 
 Helpful details: the page address, what you tried to do, what happened, your device, browser and assistive technology (with versions, if you know them). A screenshot or recording helps but is not required.

@@ -28,8 +28,8 @@ export const available = (): boolean => stage('ios') === 'store' || stage('andro
 
 export const contact = {
   email: 'Kobe24LAL@gmx.de',
-  issuesIOS: 'https://github.com/a11yland/Hissi-iOS/issues',
-  issuesAndroid: 'https://github.com/a11yland/Hissi-Android/issues',
+  // One tracker for both apps; platform-only issues carry the iOS or Android label.
+  issues: 'https://github.com/a11yland/Hissi/issues',
   github: 'https://github.com/a11yland',
   accessibilityCloud: 'https://transit.accessibility.cloud',
   sozialhelden: 'https://sozialhelden.de',
