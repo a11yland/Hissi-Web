@@ -163,6 +163,11 @@ const en: Strings = {
       h2: 'E-mail',
       text: 'Or directly by e-mail. Hissi is a one-person project; I answer as fast as I can.',
     },
+    android: {
+      h2: 'Known issue: alerts on Android',
+      text: 'Some Android devices stop Hissi in the background. Then no disruption alerts arrive.',
+      link: 'Guide for your device',
+    },
     download: { h2: 'Get Hissi', text: 'Hissi is available on the App Store and Google Play.' },
     privacy: {
       h2: 'Privacy',
@@ -173,6 +178,92 @@ const en: Strings = {
       h2: 'Data source',
       text: 'Elevator data comes from accessibility.cloud, a project by the non-profit Sozialhelden e.V. Station names and locations come from DELFI e.V. via gtfs.de and from VBB Verkehrsverbund Berlin-Brandenburg GmbH, both under a CC BY license. If a source delivers no status, Hissi shows “Status unknown” – never a false “in service”.',
     },
+  },
+  androidBackground: {
+    title: 'Android: alerts do not arrive',
+    description: 'Some Android devices stop Hissi in the background. How disruption alerts still arrive.',
+    tag: 'Known issue',
+    h1: 'Android: alerts do not arrive',
+    intro: 'Some Android devices stop apps in the background. Then Hissi no longer checks your elevators. You get no alert, and the widgets stand still.',
+    what: {
+      h2: 'What can happen',
+      text: [
+        'Hissi checks your favorites about every 30 minutes. This runs in the background, even when the app is closed.',
+        'Some makers stop this to save battery. It often happens when you swipe Hissi out of the list of recent apps. Or when you restart the device.',
+        'Hissi cannot change this itself. The app also cannot see whether the setting is right.',
+      ],
+    },
+    signs: {
+      h2: 'How you notice it',
+      items: [
+        'A favorite breaks down, but you get no alert.',
+        'The widget shows the same state for a long time.',
+        'When you open Hissi, all is well again. But only until the next time.',
+      ],
+    },
+    fix: {
+      h2: 'What you can do',
+      text: [
+        'Allow Hissi to start on its own and to run in the background. How to do that depends on the maker. The steps for your device are below.',
+        'In Hissi, “Open App info” leads to the right page in the settings.',
+      ],
+      note: 'The names of the menus can differ by device and version. I could not check every device myself. Is a step wrong?',
+      link: 'Write to me',
+    },
+    families: [
+      {
+        h2: 'Xiaomi, Redmi and POCO',
+        steps: [
+          'Open the App info of Hissi.',
+          'Turn on autostart.',
+          'Open the battery saver item. Choose the level with no limits.',
+        ],
+      },
+      {
+        h2: 'Huawei and Honor',
+        steps: [
+          'Open the settings, then battery, then app launch.',
+          'Turn off “manage automatically” for Hissi.',
+          'Leave the three switches on: start on its own, start by other apps, run in the background.',
+        ],
+      },
+      {
+        h2: 'Oppo, OnePlus and Realme',
+        steps: [
+          'Open the App info of Hissi.',
+          'Open the battery usage item.',
+          'Allow auto-launch and background activity.',
+        ],
+      },
+      {
+        h2: 'Vivo and iQOO',
+        steps: [
+          'Open the App info of Hissi.',
+          'Allow autostart. It is often found under permissions.',
+          'Under battery, allow high power use in the background.',
+        ],
+      },
+      {
+        h2: 'Tecno, Infinix and itel',
+        steps: [
+          'Open the App info of Hissi.',
+          'Allow autostart.',
+          'Take Hissi out of battery optimization.',
+        ],
+      },
+    ],
+    tips: {
+      h2: 'This helps too',
+      items: [
+        'Do not swipe Hissi out of the list of recent apps.',
+        'Open Hissi once after you restart the device.',
+      ],
+    },
+    other: {
+      h2: 'Samsung, Pixel, Motorola and others',
+      text: 'You do not need to do anything here. Do alerts arrive late? Then take Hissi out of battery optimization. Hissi shows you a hint for that.',
+    },
+    back: 'To support',
   },
   legal: {
     updated: 'Last updated',

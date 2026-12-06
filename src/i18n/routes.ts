@@ -5,13 +5,15 @@ export const locales = ['de', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'de';
 
-export type PageKey = 'home' | 'news' | 'support' | 'privacy' | 'legal';
+export type PageKey = 'home' | 'news' | 'support' | 'androidBackground' | 'privacy' | 'legal';
 
 /** Slugs are translated, so Astro's locale helpers (which assume a shared slug) are not used. */
 export const paths: Record<PageKey, Record<Locale, string>> = {
   home: { de: '/', en: '/en/' },
   news: { de: '/news/', en: '/en/news/' },
   support: { de: '/support/', en: '/en/support/' },
+  /** Permanent: released Android versions link here, with a family id from `androidFamilies` as the fragment. */
+  androidBackground: { de: '/support/android/', en: '/en/support/android/' },
   privacy: { de: '/datenschutz/', en: '/en/privacy/' },
   legal: { de: '/impressum/', en: '/en/legal-notice/' },
 };

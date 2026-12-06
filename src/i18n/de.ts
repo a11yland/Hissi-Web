@@ -208,6 +208,11 @@ const de = {
       h2: 'E-Mail',
       text: 'Oder direkt per Mail. Hissi ist ein Ein-Personen-Projekt, ich antworte, so schnell ich kann.',
     },
+    android: {
+      h2: 'Bekanntes Problem: Alarme auf Android',
+      text: 'Manche Android-Geräte beenden Hissi im Hintergrund. Dann kommen keine Störungsalarme mehr.',
+      link: 'Anleitung für dein Gerät',
+    },
     download: { h2: 'Hissi laden', text: 'Hissi gibt es im App Store und bei Google Play.' },
     privacy: {
       h2: 'Datenschutz',
@@ -218,6 +223,93 @@ const de = {
       h2: 'Datenquelle',
       text: 'Die Aufzugsdaten stammen von accessibility.cloud, einem Projekt des gemeinnützigen Sozialhelden e.V. Die Namen und Orte der Stationen kommen von DELFI e.V. über gtfs.de und von der VBB Verkehrsverbund Berlin-Brandenburg GmbH, beide unter der Lizenz CC BY. Liefert eine Quelle keinen Status, zeigt Hissi „Status unbekannt“ – niemals ein falsches „in Betrieb“.',
     },
+  },
+  androidBackground: {
+    title: 'Android: Alarme bleiben aus',
+    description: 'Manche Android-Geräte beenden Hissi im Hintergrund. So kommen Störungsalarme trotzdem an.',
+    tag: 'Bekanntes Problem',
+    h1: 'Android: Alarme bleiben aus',
+    intro: 'Manche Android-Geräte beenden Apps im Hintergrund. Dann prüft Hissi deine Aufzüge nicht mehr. Du bekommst keinen Alarm, und die Widgets bleiben stehen.',
+    what: {
+      h2: 'Was passieren kann',
+      text: [
+        'Hissi prüft deine Favoriten etwa alle 30 Minuten. Das läuft im Hintergrund, auch wenn die App zu ist.',
+        'Einige Hersteller stoppen das, um Akku zu sparen. Oft passiert es, wenn du Hissi aus der Liste der letzten Apps wischst. Oder wenn du das Gerät neu startest.',
+        'Hissi kann das nicht selbst ändern. Die App sieht auch nicht, ob die Einstellung stimmt.',
+      ],
+    },
+    signs: {
+      h2: 'Woran du es merkst',
+      items: [
+        'Ein Favorit fällt aus, aber du bekommst keinen Alarm.',
+        'Das Widget zeigt lange denselben Stand.',
+        'Öffnest du Hissi, läuft alles wieder. Aber nur bis zum nächsten Mal.',
+      ],
+    },
+    fix: {
+      h2: 'Was du tun kannst',
+      text: [
+        'Erlaube Hissi, von selbst zu starten und im Hintergrund zu laufen. Wie das geht, hängt vom Hersteller ab. Die Schritte für dein Gerät stehen unten.',
+        'In Hissi führt „App-Infos öffnen“ zur passenden Seite in den Einstellungen.',
+      ],
+      note: 'Die Namen der Menüs können je nach Gerät und Version anders lauten. Ich konnte nicht jedes Gerät selbst prüfen. Stimmt ein Schritt nicht?',
+      link: 'Schreib mir',
+    },
+    /** One entry per id in `androidFamilies` (src/config.ts), same order. */
+    families: [
+      {
+        h2: 'Xiaomi, Redmi und POCO',
+        steps: [
+          'Öffne die App-Infos von Hissi.',
+          'Schalte den Autostart ein.',
+          'Öffne den Punkt zum Energiesparen. Wähle dort die Stufe ohne Beschränkungen.',
+        ],
+      },
+      {
+        h2: 'Huawei und Honor',
+        steps: [
+          'Öffne die Einstellungen, dann den Akku, dann den App-Start.',
+          'Schalte bei Hissi die automatische Verwaltung aus.',
+          'Lass die drei Schalter an: von selbst starten, durch andere Apps starten, im Hintergrund laufen.',
+        ],
+      },
+      {
+        h2: 'Oppo, OnePlus und Realme',
+        steps: [
+          'Öffne die App-Infos von Hissi.',
+          'Öffne den Punkt zum Akkuverbrauch.',
+          'Erlaube den automatischen Start und die Aktivität im Hintergrund.',
+        ],
+      },
+      {
+        h2: 'Vivo und iQOO',
+        steps: [
+          'Öffne die App-Infos von Hissi.',
+          'Erlaube den Autostart. Er steht oft bei den Berechtigungen.',
+          'Erlaube beim Akku den hohen Verbrauch im Hintergrund.',
+        ],
+      },
+      {
+        h2: 'Tecno, Infinix und itel',
+        steps: [
+          'Öffne die App-Infos von Hissi.',
+          'Erlaube den Autostart.',
+          'Nimm Hissi von der Akku-Optimierung aus.',
+        ],
+      },
+    ],
+    tips: {
+      h2: 'Das hilft auch',
+      items: [
+        'Wische Hissi nicht aus der Liste der letzten Apps.',
+        'Öffne Hissi einmal, wenn du das Gerät neu gestartet hast.',
+      ],
+    },
+    other: {
+      h2: 'Samsung, Pixel, Motorola und andere',
+      text: 'Hier musst du nichts tun. Kommen Alarme spät? Dann nimm Hissi von der Akku-Optimierung aus. Hissi zeigt dir dazu einen Hinweis.',
+    },
+    back: 'Zum Support',
   },
   legal: {
     updated: 'Stand',

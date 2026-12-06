@@ -1,0 +1,98 @@
+---
+/** The Android background guide: why alerts can stop on some devices and the steps per vendor family. */
+import { androidFamilies } from '../config';
+import { href, paths, type Locale, t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale).androidBackground;
+---
+
+<section class="floor is-paper" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="tag">{s.tag}</p>
+    <h1 id="page-title">{s.h1}</h1>
+    <p class="intro">{s.intro}</p>
+    <div class="sections">
+      <section class="card" aria-labelledby="ab-what">
+        <h2 id="ab-what">{s.what.h2}</h2>
+        {s.what.text.map((p) => <p>{p}</p>)}
+      </section>
+      <section class="card" aria-labelledby="ab-signs">
+        <h2 id="ab-signs">{s.signs.h2}</h2>
+        <ul>
+          {s.signs.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+      <section class="card is-lila" aria-labelledby="ab-fix">
+        <h2 id="ab-fix">{s.fix.h2}</h2>
+        {s.fix.text.map((p) => <p>{p}</p>)}
+        <p>{s.fix.note} <a href={href(paths.support[locale])}>{s.fix.link}</a></p>
+      </section>
+      {
+        androidFamilies.map((id, index) => (
+          <section class="card" id={id} aria-labelledby={`ab-${id}`}>
+            <h2 id={`ab-${id}`}>{s.families[index].h2}</h2>
+            <ol>
+              {s.families[index].steps.map((step) => <li>{step}</li>)}
+            </ol>
+          </section>
+        ))
+      }
+      <section class="card" aria-labelledby="ab-tips">
+        <h2 id="ab-tips">{s.tips.h2}</h2>
+        <ul>
+          {s.tips.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="ab-other">
+        <h2 id="ab-other">{s.other.h2}</h2>
+        <p>{s.other.text}</p>
+        <p><a class="standalone" href={href(paths.support[locale])}>{s.back}</a></p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  h1 {
+    font-size: var(--step-2);
+  }
+  .intro {
+    max-width: 44rem;
+  }
+  .sections {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+  .card h2 {
+    font-size: var(--step-1);
+    letter-spacing: -0.01em;
+  }
+  .card ul,
+  .card ol {
+    margin: 0;
+    padding-left: 1.4em;
+  }
+  .card li + li {
+    margin-top: 0.35rem;
+  }
+  .card a {
+    font-weight: 700;
+  }
+  /* A link on its own line is a target outside running text: 44 CSS pixels. */
+  .card a.standalone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .card.is-lila {
+    background: var(--lila);
+    border-color: transparent;
+  }
+</style>

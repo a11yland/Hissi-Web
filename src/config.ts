@@ -42,3 +42,9 @@ export const imprint = {
   city: '13156 Berlin',
   country: 'Deutschland',
 } as const;
+
+/**
+ * Section ids on the Android background guide, in the order of `androidBackground.families` in the dictionaries.
+ * Permanent: the Android app links to them as URL fragments (`OemFamily.anchor` in Hissi-Android).
+ */
+export const androidFamilies = ['xiaomi', 'huawei', 'oppo', 'vivo', 'transsion'] as const;

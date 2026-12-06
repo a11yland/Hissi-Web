@@ -26,6 +26,8 @@ const NAMES = [
   'Sozialhelden e.V.', 'Sozialhelden', 'bunny.net', 'BunnyWay d.o.o.', 'Slowenien', 'Slovenia', 'a11yland', 'Ingo Stöcker',
   'Blankenburger Straße', 'Deutschland', 'Germany', 'Kobe24LAL@gmx.de', 'U2', 'ISO', 'EN',
   'Deutschen Bahn', 'Deutsche Bahn', 'iPad', 'Mac', 'TalkBack', 'U Klosterstraße',
+  'Xiaomi', 'Redmi', 'POCO', 'Huawei', 'Honor', 'Oppo', 'OnePlus', 'Realme', 'Vivo', 'iQOO', 'Tecno', 'Infinix', 'itel',
+  'Samsung', 'Pixel', 'Motorola',
 ];
 
 const decode = (s) =>
