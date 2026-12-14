@@ -4,12 +4,12 @@ description: What Hissi processes and what it does not. No account, no ads, no a
 tagline: Hissi — elevator status for Berlin, Brandenburg and Deutsche Bahn stations
 locale: en
 pageKey: privacy
-updated: 2026-10-03
+updated: 2026-12-14
 ---
 
 ## In short
 
-Hissi has no account, no ads, no tracking and no analytics. We, the developers, do not collect or store any personal data. Everything the app knows stays on your device and in your own iCloud.
+Hissi has no account, no ads, no tracking and no analytics. We, the developers, do not collect or store any personal data. Everything the app knows stays on your device and in your own iCloud or Google account.
 
 ## Controller
 
@@ -31,11 +31,9 @@ E-mail: Kobe24LAL@gmx.de
 
 **Siri and Shortcuts.** The shortcuts run on the device. What you say to Siri is handled by Apple under its own terms.
 
-**Android version.** On Android there is no iCloud copy; favorites live on the device only. Map snippets and Street View come from the Google Maps SDK, which sends the station coordinates and device-related identifiers to Google; [Google's privacy policy](https://policies.google.com/privacy) applies. Disruption alerts are generated locally on the device, without a push service.
+**Android version.** On Android there is no iCloud copy; favorites live on the device. If you use Android's backup, the system may back them up to your Google account; Google's rules apply. Map snippets and Street View come from the Google Maps SDK, which sends the station coordinates and device-related identifiers to Google; [Google's privacy policy](https://policies.google.com/privacy) applies. Disruption alerts are generated locally on the device, without a push service.
 
 **Recent searches, settings, cache.** Stay on the device, can be cleared in the app and disappear with an uninstall.
-
-**Export.** "Export favorites" creates a file only when you ask for it; what you do with it is up to you.
 
 ## What the app does not do
 
