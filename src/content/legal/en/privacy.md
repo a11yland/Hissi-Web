@@ -4,7 +4,7 @@ description: What Hissi processes and what it does not. No account, no ads, no a
 tagline: Hissi — elevator status for Berlin, Brandenburg and Deutsche Bahn stations
 locale: en
 pageKey: privacy
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## In short

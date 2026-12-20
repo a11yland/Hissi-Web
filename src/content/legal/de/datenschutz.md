@@ -4,7 +4,7 @@ description: Was Hissi verarbeitet und was nicht. Kein Konto, keine Werbung, kei
 tagline: Hissi — Aufzugstatus für Berlin, Brandenburg und Bahnhöfe der Deutschen Bahn
 locale: de
 pageKey: privacy
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Kurzfassung
