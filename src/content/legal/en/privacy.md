@@ -4,7 +4,7 @@ description: What Hissi processes and what it does not. No account, no ads, no a
 tagline: Hissi — elevator status for Berlin, Brandenburg and Deutsche Bahn stations
 locale: en
 pageKey: privacy
-updated: 2026-12-14
+updated: 2026-12-20
 ---
 
 ## In short
@@ -23,7 +23,7 @@ E-mail: Kobe24LAL@gmx.de
 
 **Favorites.** The elevators you star are stored on your device. If you are signed in to iCloud, the app also keeps the same list in your iCloud key-value store so it appears on your other devices and survives a reinstall. That store belongs to your Apple account; we have no access to it. [Apple's privacy policy](https://www.apple.com/legal/privacy/) applies.
 
-**Location.** Only when you tap "show nearby stations" or ask the map for your position does the app request your location. It is used on the device alone, to sort nearby stations and to show you on the map, and is neither stored nor transmitted. The "Nearby" widget uses the same permission through the system.
+**Location.** Only when you tap "show nearby stations" or ask the map for your position does the app request your location. It is used on the device alone, to sort nearby stations and to show you on the map, and is neither stored nor transmitted. On iPhone, the "Nearby" widget uses the same permission through the system. The Android app has no such widget.
 
 **Elevator data.** Status data comes from transit.accessibility.cloud, a service run by Sozialhelden e.V. On every refresh the app sends the identifiers of your favorites to that service so it can return their status, along with your IP address and the app language as a technical consequence. Station search runs locally against a catalog the app downloads in advance; search terms are not transmitted. The [Sozialhelden privacy policy](https://www.sozialhelden.de/datenschutz) governs that service.
 

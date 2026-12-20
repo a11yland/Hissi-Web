@@ -4,7 +4,7 @@ description: Was Hissi verarbeitet und was nicht. Kein Konto, keine Werbung, kei
 tagline: Hissi — Aufzugstatus für Berlin, Brandenburg und Bahnhöfe der Deutschen Bahn
 locale: de
 pageKey: privacy
-updated: 2026-12-14
+updated: 2026-12-20
 ---
 
 ## Kurzfassung
@@ -23,7 +23,7 @@ E-Mail: Kobe24LAL@gmx.de
 
 **Favoriten.** Die Aufzüge, die du markierst, speichert die App auf deinem Gerät. Wenn du bei iCloud angemeldet bist, legt die App dieselbe Liste zusätzlich in deinem iCloud-Schlüssel-Wert-Speicher ab, damit sie auf deinen anderen Geräten erscheint und eine Neuinstallation übersteht. Dieser Speicher gehört zu deinem Apple-Account; wir haben keinen Zugriff darauf. Es gilt die [Datenschutzerklärung von Apple](https://www.apple.com/legal/privacy/).
 
-**Standort.** Nur wenn du „Stationen in der Nähe anzeigen“ antippst oder die Karte dich darum bittet, fragt die App deinen Standort ab. Er wird ausschließlich auf dem Gerät verwendet, um nahe Stationen zu sortieren und deine Position auf der Karte zu zeigen. Er wird weder gespeichert noch übertragen. Das Widget „In der Nähe“ nutzt dieselbe Freigabe über das System.
+**Standort.** Nur wenn du „Stationen in der Nähe anzeigen“ antippst oder die Karte dich darum bittet, fragt die App deinen Standort ab. Er wird ausschließlich auf dem Gerät verwendet, um nahe Stationen zu sortieren und deine Position auf der Karte zu zeigen. Er wird weder gespeichert noch übertragen. Auf dem iPhone nutzt das Widget „In der Nähe“ dieselbe Freigabe über das System. Die Android-App hat kein solches Widget.
 
 **Aufzugsdaten.** Die Statusdaten bezieht die App von transit.accessibility.cloud, einem Dienst des Sozialhelden e.V. Bei jeder Aktualisierung sendet die App die Kennungen deiner Favoriten an diesen Dienst, damit er deren Status liefern kann, dazu technisch bedingt deine IP-Adresse und die App-Sprache. Die Suche nach Stationen läuft lokal über einen Katalog, den die App vorab lädt; Suchbegriffe werden nicht übertragen. Für den Dienst gilt die [Datenschutzerklärung der Sozialhelden](https://www.sozialhelden.de/datenschutz).
 
