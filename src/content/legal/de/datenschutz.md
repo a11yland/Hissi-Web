@@ -4,7 +4,7 @@ description: Was Hissi verarbeitet und was nicht. Kein Konto, keine Werbung, kei
 tagline: Hissi — Aufzugstatus für Berlin, Brandenburg und Bahnhöfe der Deutschen Bahn
 locale: de
 pageKey: privacy
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 ## Kurzfassung
@@ -32,6 +32,8 @@ E-Mail: Kobe24LAL@gmx.de
 **Siri und Kurzbefehle.** Die Kurzbefehle laufen auf dem Gerät. Was du Siri sagst, verarbeitet Apple nach den eigenen Regeln.
 
 **Android-Version.** Auf Android gibt es keine iCloud-Kopie; Favoriten liegen auf dem Gerät. Wenn du die Datensicherung von Android nutzt, kann das System sie in deinem Google-Konto sichern; dafür gelten die Regeln von Google. Kartenausschnitt und Straßenansicht kommen vom Google Maps SDK, das die Stationskoordinaten und gerätebezogene Kennungen an Google übermittelt; es gilt die [Datenschutzerklärung von Google](https://policies.google.com/privacy). Störungsalarme erzeugt die App lokal auf dem Gerät, ohne Push-Dienst.
+
+**Barriere melden.** Unter „Über Hissi“ öffnet „Barriere melden“ ein Formular auf GitHub, einem Dienst der GitHub, Inc. (USA). Die App gibt dabei App-Version, Gerätemodell und Systemversion in der Adresse mit, damit das Formular sie schon enthält. Du siehst diese Angaben im Formular und kannst sie vor dem Absenden ändern oder löschen. Zum Absenden brauchst du ein GitHub-Konto, und dein Bericht ist dort öffentlich. Es gilt die [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement). Ohne Konto schreibst du uns eine E-Mail an die oben genannte Adresse.
 
 **Letzte Suchen, Einstellungen, Cache.** Bleiben auf dem Gerät und lassen sich in der App löschen oder verschwinden mit dem Deinstallieren.
 
