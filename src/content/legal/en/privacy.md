@@ -4,7 +4,7 @@ description: What Hissi processes and what it does not. No account, no ads, no a
 tagline: Hissi — elevator status for Berlin, Brandenburg and Deutsche Bahn stations
 locale: en
 pageKey: privacy
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 ## In short
@@ -32,6 +32,8 @@ E-mail: Kobe24LAL@gmx.de
 **Siri and Shortcuts.** The shortcuts run on the device. What you say to Siri is handled by Apple under its own terms.
 
 **Android version.** On Android there is no iCloud copy; favorites live on the device. If you use Android's backup, the system may back them up to your Google account; Google's rules apply. Map snippets and Street View come from the Google Maps SDK, which sends the station coordinates and device-related identifiers to Google; [Google's privacy policy](https://policies.google.com/privacy) applies. Disruption alerts are generated locally on the device, without a push service.
+
+**Report a barrier.** In "About Hissi", "Report a barrier" opens a form on GitHub, a service of GitHub, Inc. (USA). The app passes the app version, device model and system version in the address, so the form already contains them. You see this information in the form and can change or delete it before you send it. To send it you need a GitHub account, and your report is public there. [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies. Without an account, e-mail us at the address above.
 
 **Recent searches, settings, cache.** Stay on the device, can be cleared in the app and disappear with an uninstall.
 
