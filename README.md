@@ -12,7 +12,7 @@ npm run axe       # axe-core over dist/: every page, light and dark, 1280 and 32
 npm run preview   # http://localhost:4321
 ```
 
-Node ≥ 22.12 (`.nvmrc`). No linter; `astro check` and `npm run axe` are the gates (`.github/workflows/ci.yml`, on pull requests and `main`): axe fails on level A and AA violations and prints AAA and best-practice violations as warnings. `node scripts/readability.mjs` measures the reading level of the built pages (WCAG 3.1.5); the accessibility decisions are in `docs/accessibility.md`.
+Node ≥ 22.12 (`.nvmrc`). No linter; `astro check` and `npm run axe` are the gates (`.github/workflows/ci.yml`, on pull requests and `main`): axe fails on level A, AA and AAA violations and prints best-practice violations as warnings. `node scripts/readability.mjs` measures the reading level of the built pages (WCAG 3.1.5); the accessibility decisions are in `docs/accessibility.md`.
 
 ## Layout
 

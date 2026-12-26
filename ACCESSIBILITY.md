@@ -22,7 +22,7 @@ What the site already does:
 - **Live region.** Each lift ride is announced once through a polite live region; nothing is announced while the doors are closed.
 - **Images.** Decorative SVGs are `aria-hidden` and not focusable. App screenshots have descriptive `alt` text, and their list is labelled as showing the German interface. Store badges have text alternatives.
 - **Plain language.** Short sentences; the Apple terms "complications" and "Live Activity" are explained inline (3.1.3). `scripts/readability.mjs` measures the reading level of the built pages (3.1.5); all pages were below grade 9 at the last measurement.
-- **Automated checks in the repository.** `npm run axe` (`scripts/axe.mjs`, `@axe-core/playwright`) runs axe-core over every built page, light and dark, at 1280 and 320 CSS pixels, with reduced motion. Level A and AA violations fail the run; AAA and best-practice violations are printed as warnings. `.github/workflows/ci.yml` runs it with `astro check` and the build on every pull request and on `main`. It does not block the deployment (`deploy.yml`), and the readability script is not part of CI.
+- **Automated checks in the repository.** `npm run axe` (`scripts/axe.mjs`, `@axe-core/playwright`) runs axe-core over every built page, light and dark, at 1280 and 320 CSS pixels, with reduced motion. Level A, AA and AAA violations fail the run, so the automatable AAA rules (for example enhanced contrast, 1.4.6) are a gate although AAA as a whole stays a bonus goal; best-practice violations are printed as warnings. `.github/workflows/ci.yml` runs it with `astro check` and the build on every pull request and on `main`. It does not block the deployment (`deploy.yml`), and the readability script is not part of CI.
 
 ## Supported environments
 

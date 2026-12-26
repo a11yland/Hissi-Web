@@ -3,8 +3,8 @@
  * Automated accessibility check: axe-core over every built page in dist/.
  *
  * Every page (all *.html files, so the route table plus 404.html) is checked in a light and a dark
- * colour scheme at 1280 and 320 CSS pixels. Violations of level A and AA rules fail the run;
- * AAA and best-practice violations are printed as warnings. Motion is reduced so that results do
+ * colour scheme at 1280 and 320 CSS pixels. Violations of level A, AA and AAA rules fail the run;
+ * best-practice violations are printed as warnings. Motion is reduced so that results do
  * not depend on the state of an animation.
  *
  *   npm run build && npm run axe
@@ -19,9 +19,9 @@ import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
-const REQUIRED = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const BONUS = ['wcag2aaa', 'wcag22aaa', 'best-practice'];
-/** Rules axe leaves off by default; they run here because AAA is the bonus goal. */
+const REQUIRED = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'wcag2aaa', 'wcag22aaa'];
+const BONUS = ['best-practice'];
+/** Rules axe leaves off by default; they run here because the check covers level AAA. */
 const OPT_IN = ['color-contrast-enhanced', 'identical-links-same-purpose', 'meta-refresh-no-exceptions', 'target-size'];
 const SCHEMES = ['light', 'dark'];
 const WIDTHS = [1280, 320];
@@ -108,7 +108,7 @@ function report(title, items) {
   }
 }
 
-report('Warnings: AAA and best practice', warnings);
-report('Errors: level A and AA', errors);
+report('Warnings: best practice', warnings);
+report('Errors: level A, AA and AAA', errors);
 console.log(`\naxe: ${paths.length} pages, ${runs} runs, ${errors.length} errors, ${warnings.length} warnings`);
 process.exitCode = errors.length > 0 ? 1 : 0;

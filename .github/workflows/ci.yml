@@ -27,5 +27,5 @@ jobs:
       - run: npx astro check
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      # fails on level A and AA violations; AAA and best practice are printed as warnings
+      # fails on level A, AA and AAA violations; best practice is printed as warnings
       - run: npm run axe

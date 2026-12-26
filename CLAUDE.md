@@ -61,4 +61,4 @@ npm run deploy     # scripts/deploy-bunny.mjs, needs BUNNY_* env vars (normally 
 - Interactive targets: 24 CSS pixels is the AA floor, 44 the goal; outside running text use `min-height: 2.75rem` (44 CSS pixels). Keep the `:focus-visible` outline.
 - Anything animated needs a `prefers-reduced-motion: reduce` fallback; anything relying on colour needs a `forced-colors: active` rule in `src/styles/site.css`.
 - Mark foreign-language text with `lang`; decorative SVGs get `aria-hidden="true" focusable="false"`.
-- After copy changes, run `npm run build && node scripts/readability.mjs`. Then run `npm run axe` (fails on A and AA violations, warns on AAA and best practice); check changed pages with keyboard, 320 CSS pixels and 200 % zoom by hand.
+- After copy changes, run `npm run build && node scripts/readability.mjs`. Then run `npm run axe` (fails on A, AA and AAA violations, warns on best practice); check changed pages with keyboard, 320 CSS pixels and 200 % zoom by hand.
