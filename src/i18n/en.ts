@@ -138,7 +138,7 @@ const en: Strings = {
       mail: { text: 'Want to test before release? ', link: 'Send me an e-mail', subject: 'Testing Hissi' },
     },
     copyright: '© 2026 a11yland. Built for everyone who cannot take the stairs.',
-    links: { news: 'News', support: 'Support', privacy: 'Privacy', legal: 'Legal notice', github: 'GitHub' },
+    links: { news: 'News', support: 'Support', privacy: 'Privacy', legal: 'Legal notice', accessibility: 'Accessibility', github: 'GitHub' },
   },
   news: {
     title: 'News',
@@ -162,6 +162,12 @@ const en: Strings = {
     mail: {
       h2: 'E-mail',
       text: 'Or directly by e-mail. Hissi is a one-person project; I answer as fast as I can.',
+    },
+    website: {
+      h2: 'Website and accessibility',
+      text: 'A bug or a barrier on hissi.app? Send an e-mail, you need no account for that. Or report it as an issue for the website.',
+      statement: 'Accessibility statement',
+      link: 'Issues for the website on GitHub',
     },
     android: {
       h2: 'Known issue: alerts on Android',

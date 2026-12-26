@@ -48,8 +48,8 @@ Other known gaps:
 
 - **Audit predates later changes.** The header was regrouped and the store badges and support page changed on 29 October 2026, after the audit. The automated checks were re-run on 23 November 2026 over the landing and news pages only (both languages, light and dark, 1280 and 320 CSS pixels: no violations); support, legal and 404 pages have not been re-run since. The Android known-issue page (`/support/android/`) was added on 6 December 2026 and has only been through the readability script, not through an axe scan or a manual check.
 - **No automated accessibility checks in CI** ([#7](https://github.com/a11yland/Hissi-Web/issues/7)). Regressions are only caught by hand.
-- **No accessibility statement on the site** ([#9](https://github.com/a11yland/Hissi-Web/issues/9)). hissi.app has no page that states the conformance target, known barriers and a feedback route for visitors.
-- **No dedicated feedback route for website barriers** ([#9](https://github.com/a11yland/Hissi-Web/issues/9)). The support page links the tracker of the apps and an e-mail address, but not this repository's tracker, and does not mention website accessibility. GitHub issues require an account.
+- **Accessibility statement not checked yet.** The statement (`/barrierefreiheit/`, `/en/accessibility/`) and the "Website" card on the support page were added on 26 December 2026 ([#9](https://github.com/a11yland/Hissi-Web/issues/9)) and have only been through `astro check` and the readability script, not through an axe scan or a manual check.
+- **Legal notice at the reading-level bar.** The German legal notice measures grade 8.9 (bar: 9) since the footer gained the link to the statement; any further addition there needs a re-measure (3.1.5).
 - **1.4.8 paragraph spacing (AAA), deliberately not applied.** The legal pages use 1 em paragraph spacing instead of 1.5 times the line spacing; users can override it with text-spacing tools. Reasoning in `docs/accessibility.md`.
 
 ## Contributor expectations
@@ -68,8 +68,10 @@ Other known gaps:
 
 **Every accessibility issue must have the `a11y` label** so it can be found and triaged.
 
-- **With a GitHub account:** open an issue at <https://github.com/a11yland/Hissi-Web/issues> and add the `a11y` label (maintainers add it if you cannot). Problems inside the apps belong in the central app tracker, <https://github.com/a11yland/Hissi/issues> (label `a11y`, plus `iOS` or `Android` when only one app is affected); the support page links it.
-- **Without a GitHub account:** use the e-mail address on the support page, [hissi.app/support](https://hissi.app/support/) (English: [hissi.app/en/support](https://hissi.app/en/support/)). A maintainer turns the message into an issue with the `a11y` label.
+- **With a GitHub account:** open an issue at <https://github.com/a11yland/Hissi-Web/issues> (`contact.issuesWeb` in `src/config.ts`) and add the `a11y` label (maintainers add it if you cannot). Problems inside the apps belong in the central app tracker, <https://github.com/a11yland/Hissi/issues> (label `a11y`, plus `iOS` or `Android` when only one app is affected); the support page links it.
+- **Without a GitHub account:** use the e-mail address in the accessibility statement, [hissi.app/barrierefreiheit](https://hissi.app/barrierefreiheit/) (English: [hissi.app/en/accessibility](https://hissi.app/en/accessibility/)), or on the support page. A maintainer turns the message into an issue with the `a11y` label.
+
+The statement on the site (`src/content/legal/{de,en}/`) repeats the target, the state of testing and the known barriers for visitors, and is linked in the footer of every page and on the support page (3.2.6). Change it together with the Known barriers section and set its `updated` date.
 
 Helpful details: the page address, what you tried to do, what happened, your device, browser and assistive technology (with versions, if you know them). A screenshot or recording helps but is not required.
 
@@ -84,4 +86,4 @@ The a11yland maintainers (Kobe) own accessibility for this website: they triage 
 - Review this file with every change that touches the UI, and at least when a new page or feature ships (for example the planned outage and review pages, #3, #4, #5).
 - Re-run the automated checks over all pages, light and dark, at 320 and 1280 CSS pixels after UI changes, and record the date here.
 - Move items out of Known barriers only when they are verified, and link the issue or commit that closed them.
-- Last reviewed: November 2026.
+- Last reviewed: December 2026.

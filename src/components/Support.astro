@@ -1,5 +1,5 @@
 ---
-/** The support page body: issue tracker, mail, the Android known issue, store badges, privacy and data source in one paper floor. */
+/** The support page body: issue tracker, mail, website barriers, the Android known issue, store badges, privacy and data source in one paper floor. */
 import StoreButtons from './StoreButtons.astro';
 import { contact } from '../config';
 import { href, paths, type Locale, t } from '../i18n';
@@ -26,6 +26,14 @@ const s = t(locale).support;
         <h2 id="sup-mail">{s.mail.h2}</h2>
         <p>{s.mail.text}</p>
         <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+      </section>
+      <section class="card" aria-labelledby="sup-website">
+        <h2 id="sup-website">{s.website.h2}</h2>
+        <p>{s.website.text}</p>
+        <ul class="links">
+          <li><a href={href(paths.accessibility[locale])}>{s.website.statement}</a></li>
+          <li><a href={contact.issuesWeb}>{s.website.link}</a></li>
+        </ul>
       </section>
       <section class="card" aria-labelledby="sup-android">
         <h2 id="sup-android">{s.android.h2}</h2>
@@ -68,6 +76,10 @@ const s = t(locale).support;
   .card ul {
     margin: 0;
     padding-left: 1.4em;
+  }
+  .card ul.links {
+    list-style: none;
+    padding: 0;
   }
   .card a {
     display: inline-flex;

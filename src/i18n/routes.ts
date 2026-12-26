@@ -5,7 +5,7 @@ export const locales = ['de', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'de';
 
-export type PageKey = 'home' | 'news' | 'support' | 'androidBackground' | 'privacy' | 'legal';
+export type PageKey = 'home' | 'news' | 'support' | 'androidBackground' | 'privacy' | 'legal' | 'accessibility';
 
 /** Slugs are translated, so Astro's locale helpers (which assume a shared slug) are not used. */
 export const paths: Record<PageKey, Record<Locale, string>> = {
@@ -16,6 +16,7 @@ export const paths: Record<PageKey, Record<Locale, string>> = {
   androidBackground: { de: '/support/android/', en: '/en/support/android/' },
   privacy: { de: '/datenschutz/', en: '/en/privacy/' },
   legal: { de: '/impressum/', en: '/en/legal-notice/' },
+  accessibility: { de: '/barrierefreiheit/', en: '/en/accessibility/' },
 };
 
 export const isLocale = (value: unknown): value is Locale => locales.includes(value as Locale);

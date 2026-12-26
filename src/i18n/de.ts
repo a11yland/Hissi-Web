@@ -181,7 +181,7 @@ const de = {
       mail: { text: 'Du willst vorab testen? ', link: 'Schreib mir eine Mail', subject: 'Hissi testen' },
     },
     copyright: '© 2026 a11yland. Gebaut für alle, die nicht die Treppe nehmen können.',
-    links: { news: 'News', support: 'Support', privacy: 'Datenschutz', legal: 'Impressum', github: 'GitHub' },
+    links: { news: 'News', support: 'Support', privacy: 'Datenschutz', legal: 'Impressum', accessibility: 'Barrierefreiheit', github: 'GitHub' },
   },
   // added
   news: {
@@ -207,6 +207,12 @@ const de = {
     mail: {
       h2: 'E-Mail',
       text: 'Oder direkt per Mail. Hissi ist ein Ein-Personen-Projekt, ich antworte, so schnell ich kann.',
+    },
+    website: {
+      h2: 'Website und Barrierefreiheit',
+      text: 'Ein Fehler oder eine Barriere auf hissi.app? Schreib eine Mail, dafür brauchst du kein Konto. Oder melde es als Issue für die Website.',
+      statement: 'Erklärung zur Barrierefreiheit',
+      link: 'Issues für die Website auf GitHub',
     },
     android: {
       h2: 'Bekanntes Problem: Alarme auf Android',
