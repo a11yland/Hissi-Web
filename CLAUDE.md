@@ -41,7 +41,7 @@ npm run deploy     # scripts/deploy-bunny.mjs, needs BUNNY_* env vars (normally 
 
 - `.github/workflows/ci.yml`: pull requests and `main` -> `astro check`, build, `npm run axe`. Does not block the deployment.
 - `.github/workflows/deploy.yml`: push to `main` -> `npm ci`, `astro check`, build, `scripts/deploy-bunny.mjs` uploads `dist/` to the bunny.net storage zone and purges the pull zone (skipped while the `BUNNY_*` secrets are missing).
-- `.github/workflows/pages.yml`: preview on GitHub Pages (`/Hissi-Web` base, `SITE_NOINDEX=true`, `robots.txt` disallows all). This is why internal links must go through `href()`.
+- No preview deployment (the GitHub Pages preview is gone). The build still supports a base path (`ASTRO_BASE`, `SITE_NOINDEX`), so internal links must keep going through `href()`.
 - CDN, redirects and DNS setup are documented in `README.md`.
 
 ## Conventions
