@@ -20,8 +20,6 @@ const en: Strings = {
   platformsLabel: 'Available on',
   status: { ok: 'Running', unk: 'Unknown', down: 'Out of order' },
   eg: {
-    num: 'G',
-    tag: 'Ground floor',
     h1: { lead: 'The elevator is ', strike: 'broken', mid: '. ', hl: 'Now you know beforehand.' },
     intro:
       'You are on the platform with a wheelchair, a stroller or the suitcase that feels like it is full of bricks. And there is the sign: “Out of service”. Hissi tells you that while you are still at home.',
@@ -43,7 +41,6 @@ const en: Strings = {
   },
   forms: {
     num: '1',
-    tag: 'Shapes',
     h2: 'Three shapes. That is all you need to learn.',
     intro:
       'Colour alone is not enough, as anyone with red-green colour blindness knows. So every status in Hissi has its own shape, and the word always sits next to it.',
@@ -56,7 +53,6 @@ const en: Strings = {
   },
   everywhere: {
     num: '2',
-    tag: 'Everywhere',
     h2: 'Right where you already look.',
     rows: [
       {
@@ -96,7 +92,6 @@ const en: Strings = {
   },
   privacy: {
     num: '3',
-    tag: 'Privacy',
     h2: 'What Hissi knows about you:',
     answer: 'Nothing.',
     chipsLabel: 'What Hissi does not have',
@@ -111,7 +106,6 @@ const en: Strings = {
   },
   finnish: {
     num: '4',
-    tag: 'Language lesson',
     h2: 'Why “Hissi”? Because it is Finnish for elevator.',
     pron: { word: 'hissi', ipa: '[ˈhisːi]', text: ' Two syllables, with a nice long s.' },
     cards: [
@@ -121,8 +115,6 @@ const en: Strings = {
     ],
   },
   roof: {
-    num: 'R',
-    tag: 'Roof',
     h2: 'Last stop. Everybody off, please.',
     audience: 'Made for everyone who depends on elevators – with a wheelchair, a walker, a stroller or heavy luggage.',
     storesLabel: 'Availability',

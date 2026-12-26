@@ -11,7 +11,7 @@ const { locale } = Astro.props;
 const s = t(locale).finnish;
 ---
 
-<Floor id="finnisch" num={s.num} tag={s.tag} ground="is-paper" labelledby="f4-title">
+<Floor id="finnisch" num={s.num} ground="is-paper" labelledby="f4-title">
   <h2 id="f4-title">{s.h2}</h2>
   <p class="pron"><span lang="fi">{s.pron.word}</span> {s.pron.ipa}.{s.pron.text}</p>
   <div class="lesson">

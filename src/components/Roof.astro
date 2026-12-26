@@ -14,10 +14,9 @@ const { locale, pageKey } = Astro.props;
 const s = t(locale);
 ---
 
-<footer class="roof" id="dach" data-floor={s.roof.num}>
+<footer class="roof" id="dach">
   <div class="wrap">
     <div>
-      <p class="tag"><b>{s.roof.num}</b> {s.roof.tag}</p>
       <h2>{s.roof.h2}</h2>
       <p class="audience">{s.roof.audience}</p>
     </div>

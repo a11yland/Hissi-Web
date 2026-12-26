@@ -1,6 +1,5 @@
 ---
 import Lockup from './brand/Lockup.astro';
-import FloorDisplay from './FloorDisplay.astro';
 import LangSwitch from './LangSwitch.astro';
 import { available } from '../config';
 import { href, paths, type Locale, type PageKey, t } from '../i18n';
@@ -18,12 +17,9 @@ const roof = isHome ? '#dach' : `${href(paths.home[locale])}#dach`;
 
 <header class="top">
   <div class="wrap">
-    <div class="group">
-      <a class="brand" href={isHome ? '#inhalt' : href(paths.home[locale])} aria-label={s.nav.brand}>
-        <Lockup class="lockup mk" animated />
-      </a>
-      {isHome && <FloorDisplay initial={s.eg.num} />}
-    </div>
+    <a class="brand" href={isHome ? '#inhalt' : href(paths.home[locale])} aria-label={s.nav.brand}>
+      <Lockup class="lockup mk" animated />
+    </a>
     <div class="group">
       {pageKey && <LangSwitch locale={locale} pageKey={pageKey} />}
       {available() && (
