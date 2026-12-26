@@ -8,10 +8,11 @@ Landing page for the Hissi app (iOS + Android) at [hissi.app](https://hissi.app)
 npm ci
 npm run check     # astro check: types; the EN strings are typed against DE, so a missing key fails here
 npm run build     # → dist/
+npm run axe       # axe-core over dist/: every page, light and dark, 1280 and 320 px (once: npx playwright install chromium)
 npm run preview   # http://localhost:4321
 ```
 
-Node ≥ 22.12 (`.nvmrc`). No linter; `astro check` is the gate. `node scripts/readability.mjs` measures the reading level of the built pages (WCAG 3.1.5); the accessibility decisions are in `docs/accessibility.md`.
+Node ≥ 22.12 (`.nvmrc`). No linter; `astro check` and `npm run axe` are the gates (`.github/workflows/ci.yml`, on pull requests and `main`): axe fails on level A and AA violations and prints AAA and best-practice violations as warnings. `node scripts/readability.mjs` measures the reading level of the built pages (WCAG 3.1.5); the accessibility decisions are in `docs/accessibility.md`.
 
 ## Layout
 

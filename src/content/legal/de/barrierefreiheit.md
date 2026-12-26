@@ -30,14 +30,14 @@ Eine fremde Stelle hat die Website noch nicht geprüft. Alle Angaben hier stamme
 
 - **Oktober 2026:** alle Seiten mit dem Werkzeug axe-core, hell und dunkel, breit und schmal. Es gab keine Fehler. Dazu ein Durchgang mit der Tastatur in Chrome, per Skript.
 - **November 2026:** Startseite und News noch einmal mit axe-core. Es gab keine Fehler.
-- **Dezember 2026:** von Hand geprüft, dass die Kopfzeile kein Element mit Fokus verdeckt.
+- **Dezember 2026:** wieder alle Seiten mit axe-core. Es gab keine Fehler. Diese Prüfung läuft jetzt bei jeder Änderung von selbst. Dazu von Hand geprüft, dass die Kopfzeile kein Element mit Fokus verdeckt.
 
 ## Bekannte Barrieren
 
 - **Screenreader.** Die Website ist noch nicht mit einem Screenreader getestet. Geplant sind VoiceOver mit Safari und NVDA mit Firefox.
 - **Hoher Kontrast unter Windows.** Diesen Modus haben wir nur in Chrome nachgestellt, nicht auf einem echten Gerät geprüft.
 - **Tastatur.** Den Durchgang gab es nur per Skript in Chrome. In Firefox und Safari hat ihn noch niemand von Hand gemacht.
-- **Seiten ohne neue Prüfung.** Support, Datenschutz, Impressum und die Fehlerseite haben sich seit Oktober geändert. Dort lief axe-core seitdem nicht mehr. Die Anleitung für Android und diese Seite sind neu und noch gar nicht mit axe-core geprüft.
+- **Neue Seiten.** Die Anleitung für Android und diese Seite sind neu. Bei ihnen ist noch nicht von Hand geprüft, ob sie sich vergrößern und mit der Tastatur bedienen lassen.
 - **Abstand zwischen Absätzen.** Auf den Rechtsseiten ist er kleiner, als die Stufe AAA es will. Mit eigenen Einstellungen für Textabstände kannst du ihn vergrößern.
 
 ## Barriere melden

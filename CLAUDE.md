@@ -13,8 +13,9 @@ npm (`package-lock.json`), Node >= 22.12 (`.nvmrc`: 22).
 ```bash
 npm ci
 npm run dev        # astro dev
-npm run check      # astro check: types; the only quality gate (no linter, no tests)
+npm run check      # astro check: types (no linter, no unit tests)
 npm run build      # -> dist/
+npm run axe        # axe-core over dist/: all pages, light and dark, 1280 and 320 px; once: npx playwright install chromium
 npm run preview    # http://localhost:4321
 node scripts/readability.mjs   # after build: reading level per page (WCAG 3.1.5), bar is grade 9
 npm run assets     # scripts/import-assets.sh: copy brand SVGs and screenshots from sibling repos
@@ -38,6 +39,7 @@ npm run deploy     # scripts/deploy-bunny.mjs, needs BUNNY_* env vars (normally 
 
 ## Deployment and CI
 
+- `.github/workflows/ci.yml`: pull requests and `main` -> `astro check`, build, `npm run axe`. Does not block the deployment.
 - `.github/workflows/deploy.yml`: push to `main` -> `npm ci`, `astro check`, build, `scripts/deploy-bunny.mjs` uploads `dist/` to the bunny.net storage zone and purges the pull zone (skipped while the `BUNNY_*` secrets are missing).
 - `.github/workflows/pages.yml`: preview on GitHub Pages (`/Hissi-Web` base, `SITE_NOINDEX=true`, `robots.txt` disallows all). This is why internal links must go through `href()`.
 - CDN, redirects and DNS setup are documented in `README.md`.
@@ -59,4 +61,4 @@ npm run deploy     # scripts/deploy-bunny.mjs, needs BUNNY_* env vars (normally 
 - Interactive targets: 24 CSS pixels is the AA floor, 44 the goal; outside running text use `min-height: 2.75rem` (44 CSS pixels). Keep the `:focus-visible` outline.
 - Anything animated needs a `prefers-reduced-motion: reduce` fallback; anything relying on colour needs a `forced-colors: active` rule in `src/styles/site.css`.
 - Mark foreign-language text with `lang`; decorative SVGs get `aria-hidden="true" focusable="false"`.
-- After copy changes, run `npm run build && node scripts/readability.mjs`. There are no automated accessibility tests in the repo or CI; check changed pages with keyboard, 320 CSS pixels, 200 % zoom and an axe scan by hand.
+- After copy changes, run `npm run build && node scripts/readability.mjs`. Then run `npm run axe` (fails on A and AA violations, warns on AAA and best practice); check changed pages with keyboard, 320 CSS pixels and 200 % zoom by hand.

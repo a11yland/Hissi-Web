@@ -30,14 +30,14 @@ No outside body has checked the website yet. Everything on this page comes from 
 
 - **October 2026:** all pages with the tool axe-core, light and dark, wide and narrow. It found no errors. Also a keyboard walk in Chrome, run by a script.
 - **November 2026:** the home page and the news page again with axe-core. It found no errors.
-- **December 2026:** checked by hand that the header does not cover an element that has the focus.
+- **December 2026:** all pages again with axe-core. It found no errors. This check now runs by itself with every change. Also checked by hand that the header does not cover an element that has the focus.
 
 ## Known barriers
 
 - **Screen readers.** The website has not been tested with a screen reader yet. We plan to use VoiceOver with Safari and NVDA with Firefox.
 - **High contrast on Windows.** We only tried this mode in Chrome's emulation, not on a real device.
 - **Keyboard.** The walk was only run by a script in Chrome. Nobody has done it by hand in Firefox or Safari yet.
-- **Pages without a new check.** Support, privacy, legal notice and the error page have changed since October. axe-core has not run there since then. The Android guide and this page are new and have not been checked with axe-core at all.
+- **New pages.** The Android guide and this page are new. Nobody has checked by hand yet whether they can be zoomed and used with a keyboard.
 - **Space between paragraphs.** On the legal pages it is smaller than level AAA asks for. You can make it larger with your own text spacing settings.
 
 ## Report a barrier

@@ -1,6 +1,6 @@
 # Accessibility
 
-Target: WCAG 2.2 AA, with AAA where it costs nothing. Automated checks (axe-core 4.13, tags wcag2a/aa/aaa, 2.1, 2.2, best-practice; all pages, light and dark, 1280 px and 320 px) report no violations. This file records the decisions behind the AAA judgment calls and what still needs a person.
+Target: WCAG 2.2 AA, with AAA where it costs nothing. Automated checks (axe-core 4.13, tags wcag2a/aa/aaa, 2.1, 2.2, best-practice; all pages, light and dark, 1280 px and 320 px) report no violations; since 26 December 2026 they run as `npm run axe` (axe-core 4.14) in CI. This file records the decisions behind the AAA judgment calls and what still needs a person.
 
 ## Decisions
 

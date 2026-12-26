@@ -6,7 +6,7 @@ Decision records for individual success criteria live in [`docs/accessibility.md
 
 ## Accessibility priorities
 
-**Target state** (shared by all Hissi products, see the [central accessibility policy](https://github.com/a11yland/Hissi/blob/main/policies/accessibility.md)): WCAG 2.2 Level AA is the required minimum for every change. Level AAA is a bonus goal: meet AAA success criteria wherever feasible (for example enhanced contrast of 7:1 for text, 1.4.6; target size of at least 44 by 44 CSS pixels, 2.5.5; no timing, 2.2.3; visible focus not obscured at all, 2.4.12), but missing AAA alone does not block a release. Conformance has not been formally audited yet; the Known barriers section lists where the project falls short of this target. In October 2026 the maintainers ran an automated audit (axe-core 4.13 with the WCAG 2.0/2.1/2.2 A, AA and AAA rules plus best practices, over all pages, light and dark, at 1280 and 320 CSS pixels, with text-spacing and 200 % zoom checks and a contrast calculation over the colour tokens), which reported no violations; it is a self-run check, not a formal third-party audit, and it predates later changes to the header and the store badges.
+**Target state** (shared by all Hissi products, see the [central accessibility policy](https://github.com/a11yland/Hissi/blob/main/policies/accessibility.md)): WCAG 2.2 Level AA is the required minimum for every change. Level AAA is a bonus goal: meet AAA success criteria wherever feasible (for example enhanced contrast of 7:1 for text, 1.4.6; target size of at least 44 by 44 CSS pixels, 2.5.5; no timing, 2.2.3; visible focus not obscured at all, 2.4.12), but missing AAA alone does not block a release. Conformance has not been formally audited yet; the Known barriers section lists where the project falls short of this target. In October 2026 the maintainers ran an automated audit (axe-core 4.13 with the WCAG 2.0/2.1/2.2 A, AA and AAA rules plus best practices, over all pages, light and dark, at 1280 and 320 CSS pixels, with text-spacing and 200 % zoom checks and a contrast calculation over the colour tokens), which reported no violations; it is a self-run check, not a formal third-party audit. Since 26 December 2026 the axe part runs in CI over every page (`npm run axe`, see below); the run on that day (axe-core 4.14, 15 pages) reported no violations.
 
 What the site already does:
 
@@ -22,7 +22,7 @@ What the site already does:
 - **Live region.** Each lift ride is announced once through a polite live region; nothing is announced while the doors are closed.
 - **Images.** Decorative SVGs are `aria-hidden` and not focusable. App screenshots have descriptive `alt` text, and their list is labelled as showing the German interface. Store badges have text alternatives.
 - **Plain language.** Short sentences; the Apple terms "complications" and "Live Activity" are explained inline (3.1.3). `scripts/readability.mjs` measures the reading level of the built pages (3.1.5); all pages were below grade 9 at the last measurement.
-- **Automated checks in the repository.** None yet: there is no axe, pa11y or similar dependency and no accessibility job in `.github/workflows/`. The only CI gate is `astro check` (types). See Known barriers.
+- **Automated checks in the repository.** `npm run axe` (`scripts/axe.mjs`, `@axe-core/playwright`) runs axe-core over every built page, light and dark, at 1280 and 320 CSS pixels, with reduced motion. Level A and AA violations fail the run; AAA and best-practice violations are printed as warnings. `.github/workflows/ci.yml` runs it with `astro check` and the build on every pull request and on `main`. It does not block the deployment (`deploy.yml`), and the readability script is not part of CI.
 
 ## Supported environments
 
@@ -32,7 +32,7 @@ What the site already does:
 - **Input:** keyboard, touch, mouse.
 - **Assistive technology:** the target is VoiceOver with Safari (macOS and iOS) and NVDA with Firefox (Windows). Neither combination has been tested yet, see Known barriers.
 
-What has actually been verified (October 2026): automated checks and a scripted keyboard walk in Chrome, forced colours in Chrome's emulation, and the no-JavaScript state.
+What has actually been verified: automated checks (October 2026, all pages again on 26 December 2026), a scripted keyboard walk in Chrome, forced colours in Chrome's emulation, and the no-JavaScript state (all October 2026).
 
 ## Known barriers
 
@@ -46,9 +46,7 @@ Open items left over from the first audit (closed issue [#1](https://github.com/
 
 Other known gaps:
 
-- **Audit predates later changes.** The header was regrouped and the store badges and support page changed on 29 October 2026, after the audit. The automated checks were re-run on 23 November 2026 over the landing and news pages only (both languages, light and dark, 1280 and 320 CSS pixels: no violations); support, legal and 404 pages have not been re-run since. The Android known-issue page (`/support/android/`) was added on 6 December 2026 and has only been through the readability script, not through an axe scan or a manual check.
-- **No automated accessibility checks in CI** ([#7](https://github.com/a11yland/Hissi-Web/issues/7)). Regressions are only caught by hand.
-- **Accessibility statement not checked yet.** The statement (`/barrierefreiheit/`, `/en/accessibility/`) and the "Website" card on the support page were added on 26 December 2026 ([#9](https://github.com/a11yland/Hissi-Web/issues/9)) and have only been through `astro check` and the readability script, not through an axe scan or a manual check.
+- **Manual checks predate later changes.** The header was regrouped and the store badges and support page changed on 29 October 2026; the Android known-issue page (`/support/android/`, 6 December 2026), the accessibility statement and the "Website" card on the support page (26 December 2026, [#9](https://github.com/a11yland/Hissi-Web/issues/9)) are newer still. All of them pass the axe run, but the text-spacing, 200 % zoom, keyboard and forced-colours checks have not been repeated for them.
 - **Legal notice above the reading-level bar.** The German legal notice measures grade 9.1 (bar: 9, AAA) since the footer gained the link to the statement and lost its short "Dach" tag line on 26 December 2026; `node scripts/readability.mjs` exits with an error for it (3.1.5).
 - **1.4.8 paragraph spacing (AAA), deliberately not applied.** The legal pages use 1 em paragraph spacing instead of 1.5 times the line spacing; users can override it with text-spacing tools. Reasoning in `docs/accessibility.md`.
 
@@ -61,7 +59,7 @@ Other known gaps:
 - Interactive targets are at least 24 CSS pixels (AA floor); the goal is 44 (2.5.5, AAA). Every target outside running text meets the goal today (`min-height: 2.75rem`): keep it.
 - Put all text in `src/i18n/de.ts` and `src/i18n/en.ts`; mark foreign-language passages with `lang`. Keep sentences short and run `node scripts/readability.mjs` after `npm run build` when copy changes.
 - Decorative SVGs get `aria-hidden="true"` and `focusable="false"`; meaningful images get an `alt` text in the page language.
-- Before opening a pull request: run `npm run check` and `npm run build`, walk the changed pages with the keyboard, check 320 CSS pixels and 200 % zoom, and run an automated checker (for example axe) over the changed pages.
+- Before opening a pull request: run `npm run check` and `npm run build`, walk the changed pages with the keyboard, check 320 CSS pixels and 200 % zoom, and run `npm run axe` (after `npm run build`; once: `npx playwright install chromium`).
 - Update the Known barriers section when you fix a barrier or find a new one, and record AAA judgment calls in `docs/accessibility.md`.
 
 ## Reporting process
@@ -84,6 +82,6 @@ The a11yland maintainers (Kobe) own accessibility for this website: they triage 
 ## Maintenance
 
 - Review this file with every change that touches the UI, and at least when a new page or feature ships (for example the planned outage and review pages, #3, #4, #5).
-- Re-run the automated checks over all pages, light and dark, at 320 and 1280 CSS pixels after UI changes, and record the date here.
+- The axe run covers all pages on every pull request. Repeat the manual checks (keyboard, 200 % zoom, text spacing, forced colours) after UI changes, and record the date here.
 - Move items out of Known barriers only when they are verified, and link the issue or commit that closed them.
 - Last reviewed: December 2026.
