@@ -11,7 +11,7 @@ const { locale } = Astro.props;
 const s = t(locale).privacy;
 ---
 
-<Floor id="datenschutz" num={s.num} tag={s.tag} ground="is-soft" labelledby="f3-title">
+<Floor id="datenschutz" num={s.num} ground="is-soft" labelledby="f3-title">
   <h2 id="f3-title">{s.h2}</h2>
   <div class="nothing">
     <p class="a">{s.answer}</p>

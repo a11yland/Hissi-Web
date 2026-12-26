@@ -12,9 +12,8 @@ const { locale } = Astro.props;
 const s = t(locale).eg;
 ---
 
-<Floor id="eg" num={s.num} class="hero" labelledby="eg-title" bigNum={false}>
+<Floor id="eg" class="hero" labelledby="eg-title">
   <div class="hero-copy">
-    <p class="tag"><b>{s.num}</b> {s.tag}</p>
     <h1 id="eg-title">
       {s.h1.lead}<span class="strike">{s.h1.strike}</span>{s.h1.mid}<span class="hl">{s.h1.hl}</span>
     </h1>

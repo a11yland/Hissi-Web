@@ -55,8 +55,6 @@ const de = {
   platformsLabel: 'Verfügbar auf',
   status: { ok: 'Läuft', unk: 'Unbekannt', down: 'Gestört' } satisfies Record<Status, string>,
   eg: {
-    num: 'EG',
-    tag: 'Erdgeschoss',
     h1: { lead: 'Der Aufzug ist ', strike: 'kaputt', mid: '. ', hl: 'Das weißt du jetzt vorher.' },
     intro:
       'Du stehst am Bahnsteig, mit Rollstuhl, Kinderwagen oder dem Koffer, der sich nach Ziegelsteinen anfühlt. Und da hängt der Zettel: „Außer Betrieb“. Hissi sagt dir das schon zu Hause.',
@@ -80,7 +78,6 @@ const de = {
   },
   forms: {
     num: '1',
-    tag: 'Formenlehre',
     h2: 'Drei Formen. Mehr musst du nicht lernen.',
     intro:
       'Farbe allein reicht nicht, das wissen alle mit Rot-Grün-Schwäche. Deshalb hat jeder Status bei Hissi eine eigene Form und steht immer als Wort daneben.',
@@ -94,7 +91,6 @@ const de = {
   },
   everywhere: {
     num: '2',
-    tag: 'Überall',
     h2: 'Da, wo du sowieso hinschaust.',
     rows: [
       // edited: "Komplikationen" and "Live-Aktivität" are Apple terms, explained inline (WCAG 3.1.3)
@@ -136,7 +132,6 @@ const de = {
   },
   privacy: {
     num: '3',
-    tag: 'Datenschutz',
     h2: 'Was Hissi über dich weiß:',
     answer: 'Nichts.',
     chipsLabel: 'Was Hissi nicht hat',
@@ -152,7 +147,6 @@ const de = {
   },
   finnish: {
     num: '4',
-    tag: 'Sprachkurs',
     h2: 'Warum „Hissi“? Weil das Finnisch für Aufzug ist.',
     pron: { word: 'hissi', ipa: '[ˈhisːi]', text: ' Zwei Silben, das s schön lang.' },
     cards: [
@@ -162,8 +156,6 @@ const de = {
     ] as LessonCard[],
   },
   roof: {
-    num: 'D',
-    tag: 'Dach',
     h2: 'Endstation. Bitte alle aussteigen.',
     // added, verbatim from the store listing
     audience: 'Gedacht für alle, die auf Aufzüge angewiesen sind – ob mit Rollstuhl, Rollator, Kinderwagen oder schwerem Gepäck.',
@@ -181,7 +173,7 @@ const de = {
       mail: { text: 'Du willst vorab testen? ', link: 'Schreib mir eine Mail', subject: 'Hissi testen' },
     },
     copyright: '© 2026 a11yland. Gebaut für alle, die nicht die Treppe nehmen können.',
-    links: { news: 'News', support: 'Support', privacy: 'Datenschutz', legal: 'Impressum', github: 'GitHub' },
+    links: { news: 'News', support: 'Support', privacy: 'Datenschutz', legal: 'Impressum', accessibility: 'Barrierefreiheit', github: 'GitHub' },
   },
   // added
   news: {
@@ -207,6 +199,12 @@ const de = {
     mail: {
       h2: 'E-Mail',
       text: 'Oder direkt per Mail. Hissi ist ein Ein-Personen-Projekt, ich antworte, so schnell ich kann.',
+    },
+    website: {
+      h2: 'Website und Barrierefreiheit',
+      text: 'Ein Fehler oder eine Barriere auf hissi.app? Schreib eine Mail, dafür brauchst du kein Konto. Oder melde es als Issue für die Website.',
+      statement: 'Erklärung zur Barrierefreiheit',
+      link: 'Issues für die Website auf GitHub',
     },
     android: {
       h2: 'Bekanntes Problem: Alarme auf Android',

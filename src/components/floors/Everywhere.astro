@@ -12,7 +12,7 @@ const { locale } = Astro.props;
 const s = t(locale).everywhere;
 ---
 
-<Floor id="ueberall" num={s.num} tag={s.tag} labelledby="f2-title">
+<Floor id="ueberall" num={s.num} labelledby="f2-title">
   <h2 id="f2-title">{s.h2}</h2>
   <div class="places">
     {

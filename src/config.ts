@@ -30,6 +30,8 @@ export const contact = {
   email: 'Kobe24LAL@gmx.de',
   // One tracker for both apps; platform-only issues carry the iOS or Android label.
   issues: 'https://github.com/a11yland/Hissi/issues',
+  /** Tracker of this website, also the route for website barriers. */
+  issuesWeb: 'https://github.com/a11yland/Hissi-Web/issues',
   github: 'https://github.com/a11yland',
   accessibilityCloud: 'https://transit.accessibility.cloud',
   sozialhelden: 'https://sozialhelden.de',

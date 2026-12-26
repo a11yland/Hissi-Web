@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
-/** Legal pages (privacy policy, legal notice) as Markdown, one file per language. */
+/** Legal pages (privacy policy, legal notice, accessibility statement) as Markdown, one file per language. */
 const legal = defineCollection({
   loader: glob({ base: './src/content/legal', pattern: '**/*.md' }),
   schema: z.object({
@@ -11,7 +11,7 @@ const legal = defineCollection({
     /** Short line under the heading, e.g. the app name. */
     tagline: z.string().optional(),
     locale: z.enum(['de', 'en']),
-    pageKey: z.enum(['privacy', 'legal']),
+    pageKey: z.enum(['privacy', 'legal', 'accessibility']),
     updated: z.coerce.date(),
   }),
 });
