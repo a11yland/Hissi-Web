@@ -34,6 +34,7 @@ npm run deploy     # scripts/deploy-bunny.mjs, needs BUNNY_* env vars (normally 
 - `src/styles/` - `tokens.css` (colour tokens, light and dark palettes, type scale), `base.css`, `site.css` (component styles, global on purpose because selectors cross components, includes reduced-motion and forced-colors blocks), `prose.css` (legal pages). Imported once in `Base.astro`.
 - `src/components/AndroidBackground.astro` - the known-issue page `/support/android/` the Android app links to when a vendor's autostart manager may stop its alerts (a11yland/Hissi#27). Its paths and the section ids in `androidFamilies` (`src/config.ts`) are permanent: released app versions link to them. The steps are not verified on devices; correct them here, no app release needed.
 - `src/config.ts` - release toggles (store URLs, App Store id for the Smart App Banner), contact data and `androidFamilies`. `StoreButtons` derives badge vs. "soon" state from it.
+- `public/.well-known/apple-app-site-association` - ties `hissi.app/app` to the iOS app and its App Clip (see README, Deploy). Released app versions depend on it; do not move or rename it.
 - `src/assets/`, `public/` - brand SVGs and screenshots are snapshots from sibling repos; regenerate with the scripts instead of editing by hand.
 - Data: the site is fully static and fetches no elevator data today. Live outage pages are proposed in open issues #3 (hourly rebuild) and #5 (edge-rendered); a review page in #4.
 

@@ -4,7 +4,7 @@ description: Was Hissi verarbeitet und was nicht. Kein Konto, keine Werbung, kei
 tagline: Hissi — Aufzugstatus für Berlin, Brandenburg und Bahnhöfe der Deutschen Bahn
 locale: de
 pageKey: privacy
-updated: 2026-12-20
+updated: 2026-12-29
 ---
 
 ## Kurzfassung
@@ -26,6 +26,8 @@ E-Mail: Kobe24LAL@gmx.de
 **Standort.** Nur wenn du „Stationen in der Nähe anzeigen“ antippst oder die Karte dich darum bittet, fragt die App deinen Standort ab. Er wird ausschließlich auf dem Gerät verwendet, um nahe Stationen zu sortieren und deine Position auf der Karte zu zeigen. Er wird weder gespeichert noch übertragen. Auf dem iPhone nutzt das Widget „In der Nähe“ dieselbe Freigabe über das System. Die Android-App hat kein solches Widget.
 
 **Aufzugsdaten.** Die Statusdaten bezieht die App von transit.accessibility.cloud, einem Dienst des Sozialhelden e.V. Bei jeder Aktualisierung sendet die App die Kennungen deiner Favoriten an diesen Dienst, damit er deren Status liefern kann, dazu technisch bedingt deine IP-Adresse und die App-Sprache. Die Suche nach Stationen läuft lokal über einen Katalog, den die App vorab lädt; Suchbegriffe werden nicht übertragen. Für den Dienst gilt die [Datenschutzerklärung der Sozialhelden](https://www.sozialhelden.de/datenschutz).
+
+**App Clip.** Ab Version 1.8.0 öffnet unser QR-Code auf dem iPhone eine kleine Fassung von Hissi, ohne Installation. Sie kennt keine Favoriten. An transit.accessibility.cloud sendet sie die Kennungen der Aufzüge, deren Status du abrufst, dazu technisch bedingt deine IP-Adresse und die Sprache. Deinen Standort fragt sie nur ab, wenn du „Stationen in der Nähe anzeigen“ antippst; er bleibt auf dem Gerät. iOS löscht den App Clip, wenn du ihn länger nicht benutzt.
 
 **Karten.** Kartenausschnitt und Umsehen-Ansicht kommen von Apple Karten. Dabei werden die Stationskoordinaten an Apple übertragen; es gilt die Datenschutzerklärung von Apple.
 
