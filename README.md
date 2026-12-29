@@ -57,4 +57,6 @@ Edge rules, in this order:
 
 `hissi.app/app` is the share link for the app: it sends each device to its store and everything else to the landing page.
 
+**App Clip (from app version 1.8.0):** on an iPhone or iPad, scanning the QR code for `hissi.app/app` opens the App Clip, or the station search if Hissi is installed. iOS decides that from `public/.well-known/apple-app-site-association` before it loads the page, so the edge rules stay as they are and remain the fallback for everything that cannot open the clip. The file names the app ids (team id + bundle id) and must be served at `https://hissi.app/.well-known/apple-app-site-association` with status 200 and no redirect: no edge rule may match `/.well-known/`. Apple fetches it through its own CDN, which can take 24 hours to notice a change; `https://app-site-association.cdn-apple.com/a/v1/hissi.app` shows what Apple has.
+
 DNS at INWX: apex `ALIAS` and `www` `CNAME`, both to `hissi-app.b-cdn.net` (no DNSSEC — INWX does not support it together with ALIAS; Bunny's CNAME check stays red for the apex, which is fine as long as `dig hissi.app` returns a Bunny IP). Pages are built as `directory/index.html` with trailing slashes; verify on the first deploy that `/datenschutz/` resolves.

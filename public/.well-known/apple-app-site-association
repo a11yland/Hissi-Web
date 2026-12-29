@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HES5URWDN9.com.a11yland.Hissi"],
+        "components": [
+          { "/": "/app", "comment": "The printed QR code: opens the station search in the installed app." },
+          { "/": "/app/" }
+        ]
+      }
+    ]
+  },
+  "appclips": {
+    "apps": ["HES5URWDN9.com.a11yland.Hissi.Clip"]
+  }
+}
