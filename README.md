@@ -50,13 +50,15 @@ Edge rules, in this order:
 1. **www → apex:** Request URL `*://www.hissi.app/*` or `*://hissi-app.b-cdn.net/*` → 301 to `https://hissi.app%{Url.Path}` (keeps the query string).
 2. **index.html → directory:** Request URL `*://hissi.app/*index.html*` → 301 to `https://hissi.app%{Url.Directory}`.
 3. **_astro immutable:** Request URL `*://hissi.app/_astro/*` → response header `Cache-Control: public, max-age=31536000, immutable`.
-4. **Apple App Store:** Request URL `*/app`, `*/app/`, `*/app?*` or `*/app/?*` **and** User-Agent `*iPhone*`, `*iPad*`, `*iPod*` or `*Macintosh*` → 302 to the App Store.
+4. **Apple App Store:** Request URL `*/app`, `*/app/`, `*/app?*=*` or `*/app/?*` **and** User-Agent `*iPhone*`, `*iPad*`, `*iPod*` or `*Macintosh*` → 302 to the App Store.
 5. **Google Play Store:** same URLs **and** User-Agent `*Android*` → 302 to Google Play.
 6. **Strip marketing parameters:** Query String `*utm_*`, `*from=*`, `*fbclid=*`, `*gclid=*` or `*msclkid=*` → 301 to `https://hissi.app%{Url.Directory}`. Bunny allows at most 5 values per trigger. Do not use `%{Url.Path}` here: it keeps the query string, so the rule redirects to itself.
-7. **/app fallback:** `/app/` URLs **and** none of the mobile/Mac User-Agents above → 301 to `https://hissi.app/`.
+7. **/app fallback:** same URLs, including `*/app`, **and** none of the mobile/Mac User-Agents above → 301 to `https://hissi.app/`.
+
+Never use `*/app?*` in rules 4, 5 and 7: `?` is a wildcard at Bunny, not a literal question mark, so that value also matched `/.well-known/apple-app-site-association` and `/apple-touch-icon.png` and redirected them (found 29 December 2026).
 
 `hissi.app/app` is the share link for the app: it sends each device to its store and everything else to the landing page.
 
-**App Clip (from app version 1.8.0):** on an iPhone or iPad, scanning the QR code for `hissi.app/app` opens the App Clip, or the station search if Hissi is installed. iOS decides that from `public/.well-known/apple-app-site-association` before it loads the page, so the edge rules stay as they are and remain the fallback for everything that cannot open the clip. The file names the app ids (team id + bundle id) and must be served at `https://hissi.app/.well-known/apple-app-site-association` with status 200 and no redirect: no edge rule may match `/.well-known/`. Apple fetches it through its own CDN, which can take 24 hours to notice a change; `https://app-site-association.cdn-apple.com/a/v1/hissi.app` shows what Apple has.
+**App Clip (from app version 1.8.0):** on an iPhone or iPad, scanning the QR code for `hissi.app/app` opens the App Clip, or the station search if Hissi is installed. iOS decides that from `public/.well-known/apple-app-site-association` before it loads the page, so the edge rules remain the fallback for everything that cannot open the clip. The file names the app ids (team id + bundle id) and must be served at `https://hissi.app/.well-known/apple-app-site-association` with status 200 and no redirect: no edge rule may match `/.well-known/`. Check it after every change to the rules: `curl -sI https://hissi.app/.well-known/apple-app-site-association`. Apple fetches it through its own CDN, which can take 24 hours to notice a change; `https://app-site-association.cdn-apple.com/a/v1/hissi.app` shows what Apple has.
 
 DNS at INWX: apex `ALIAS` and `www` `CNAME`, both to `hissi-app.b-cdn.net` (no DNSSEC — INWX does not support it together with ALIAS; Bunny's CNAME check stays red for the apex, which is fine as long as `dig hissi.app` returns a Bunny IP). Pages are built as `directory/index.html` with trailing slashes; verify on the first deploy that `/datenschutz/` resolves.
